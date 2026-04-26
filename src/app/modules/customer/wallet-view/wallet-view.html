@@ -1,0 +1,64 @@
+<div class="p-6">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-black">My Wallet</h1>
+    <p class="text-gray-500 mt-1">View your wallet balance and transactions</p>
+  </div>
+
+  <div *ngIf="loading" class="space-y-6 animate-pulse">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div class="h-4 bg-gray-200 rounded w-24 mb-2"></div>
+      <div class="h-8 bg-gray-200 rounded w-32"></div>
+  </div>
+
+  <div *ngIf="!loading">
+    <!-- Wallet Summary -->
+    <div class="bg-black rounded-xl p-8 text-white mb-8">
+      <p class="text-gray-400 text-sm font-medium">Available Balance</p>
+      <p class="text-4xl font-bold mt-2">{{ formatCurrency(wallet?.balance, wallet?.currency) }}</p>
+      <div class="mt-6 grid grid-cols-2 gap-4">
+        <div class="bg-white/10 rounded-lg p-4">
+          <p class="text-gray-400 text-sm">Total Received</p>
+          <p class="text-xl font-bold text-green-400">{{ formatCurrency(wallet?.totalReceived, 'PKR') }}</p>
+        </div>
+        <div class="bg-white/10 rounded-lg p-4">
+          <p class="text-gray-400 text-sm">Total Withdrawn</p>
+          <p class="text-xl font-bold text-red-400">{{ formatCurrency(wallet?.totalWithdrawn, 'PKR') }}</p>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="p-6 border-b border-gray-100">
+        <h2 class="text-lg font-bold text-black">Recent Transactions</h2>
+        <p class="text-gray-500 text-sm">Your latest wallet activities</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-50 border-b border-gray-100">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Reference</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Type</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Amount</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Status</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let txn of recentTransactions" class="border-b border-gray-50 hover:bg-gray-50 transition">
+              <td class="px-6 py-4 text-sm font-medium text-black">{{ txn.reference }}</td>
+              <td class="px-6 py-4 text-sm text-gray-600">{{ txn.type | titlecase }}</td>
+              <td class="px-6 py-4 text-sm font-bold text-black">{{ formatCurrency(txn.amount, txn.currency) }}</td>
+              <td class="px-6 py-4">
+                <span [ngClass]="['px-2 py-1 rounded-md text-xs font-bold', getStatusColor(txn.status)]">
+                  {{ txn.status | titlecase }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-500">{{ formatDate(txn.createdAt) }}</td>
+            </tr>
+            <tr *ngIf="!recentTransactions.length">
+              <td colspan="5" class="px-6 py-8 text-center text-gray-400">No transactions yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  </div>

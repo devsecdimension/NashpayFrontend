@@ -1,0 +1,74 @@
+<div class="p-6">
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-black">Users Management</h1>
+      <p class="text-gray-500 mt-1">Manage all platform users</p>
+    </div>
+
+  <!-- Filters -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+    <div class="flex flex-wrap gap-4">
+      <div class="flex-1 min-w-[200px]">
+        <input [ngModel]="searchQuery" (ngModelChange)="onSearch($event)" type="text" placeholder="Search users..."
+               class="w-full px-4 py-2 border-2 border-gray-100 rounded-lg focus:border-red-600 outline-none transition-all">
+      </div>
+      <select [(ngModel)]="filterStatus" (change)="onFilterChange()" class="px-4 py-2 border-2 border-gray-100 rounded-lg focus:border-red-600 outline-none bg-white">
+        <option value="all">All Status</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+        <option value="suspended">Suspended</option>
+      </select>
+      <select [(ngModel)]="filterKycStatus" (change)="onFilterChange()" class="px-4 py-2 border-2 border-gray-100 rounded-lg focus:border-red-600 outline-none bg-white">
+        <option value="all">All KYC</option>
+        <option value="approved">Approved</option>
+        <option value="pending">Pending</option>
+        <option value="rejected">Rejected</option>
+      </select>
+    </div>
+
+  <!-- Users Table -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Name</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Email</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Role</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Status</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">KYC</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers" class="border-b border-gray-50 hover:bg-gray-50 transition">
+            <td class="px-6 py-4 text-sm font-medium text-black">{{ user.name }}</td>
+            <td class="px-6 py-4 text-sm text-gray-600">{{ user.email }}</td>
+            <td class="px-6 py-4">
+              <span class="px-2 py-1 rounded-md text-xs font-bold bg-gray-100 text-gray-700">{{ user.role | titlecase }}</span>
+            </td>
+            <td class="px-6 py-4">
+              <span [ngClass]="['px-2 py-1 rounded-md text-xs font-bold', getStatusColor(user.status || 'active')]">
+                {{ user.status | titlecase }}
+              </span>
+            </td>
+            <td class="px-6 py-4">
+              <span [ngClass]="['px-2 py-1 rounded-md text-xs font-bold', getKycStatusColor(user.kycStatus || 'pending')]">
+                {{ user.kycStatus | titlecase }}
+              </span>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex gap-2">
+                <button *ngIf="user.status !== 'suspended'" (click)="suspendUser(user)" class="px-3 py-1 text-xs font-bold bg-red-100 text-red-600 rounded hover:bg-red-200">Suspend</button>
+                <button *ngIf="user.status === 'suspended'" (click)="activateUser(user)" class="px-3 py-1 text-xs font-bold bg-green-100 text-green-600 rounded hover:bg-green-200">Activate</button>
+                <button (click)="deleteUser(user)" class="px-3 py-1 text-xs font-bold bg-gray-100 text-gray-600 rounded hover:bg-gray-200">Delete</button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="!filteredUsers.length">
+            <td colspan="6" class="px-6 py-8 text-center text-gray-400">No users found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+</div>

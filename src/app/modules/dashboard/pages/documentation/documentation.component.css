@@ -1,0 +1,78 @@
+/* Documentation Component Styles */
+
+:host {
+  display: block;
+}
+
+/* Tab animations */
+button {
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Content fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+div[class*="prose"] {
+  animation: fadeIn 0.3s ease;
+}
+
+/* HTML content styling */
+::ng-deep .prose {
+  line-height: 1.6;
+}
+
+::ng-deep .prose h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+::ng-deep .prose h4 {
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+::ng-deep .prose p {
+  font-size: 0.875rem;
+  color: #485563;
+  line-height: 1.5;
+}
+
+::ng-deep .prose ol,
+::ng-deep .prose ul {
+  font-size: 0.875rem;
+  color: #485563;
+}
+
+::ng-deep .prose li {
+  margin-bottom: 0.25rem;
+}
+
+::ng-deep .prose code {
+  background-color: #f3f4f6;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #374151;
+}
+
+::ng-deep .prose strong {
+  font-weight: 600;
+  color: #1f2937;
+}
+

@@ -1,0 +1,69 @@
+<div class="p-6">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-black">Integration Guide</h1>
+    <p class="text-gray-500 mt-1">Complete documentation and code examples for integrating NashPay</p>
+  </div>
+
+  <!-- Quick Steps -->
+  <div class="mb-8">
+    <h2 class="text-xl font-bold text-black mb-4">Getting Started in 5 Steps</h2>
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div *ngFor="let step of steps" class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 text-center">
+        <div class="w-10 h-10 bg-red-600 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-2">
+          {{ step.number }}
+        </div>
+        <p class="font-bold text-black text-sm">{{ step.title }}</p>
+        <p class="text-xs text-gray-500 mt-2">{{ step.description }}</p>
+      </div>
+  </div>
+
+  <!-- Code Examples -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+    <h2 class="text-lg font-bold text-black mb-4">Code Examples</h2>
+    <div class="mb-4 flex gap-2 flex-wrap">
+      <button *ngFor="let lang of languages"
+              (click)="selectedLanguage = lang"
+              [ngClass]="selectedLanguage === lang ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700'"
+              class="px-4 py-2 rounded-lg font-bold transition text-sm">
+        {{ lang | uppercase }}
+      </button>
+    </div>
+    <div *ngIf="getSnippets(selectedLanguage).length > 0">
+      <p class="text-gray-500 text-sm mb-2">{{ getSnippets(selectedLanguage)[0].description }}</p>
+      <div class="relative bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto">
+        <button (click)="copyToClipboard(getSnippets(selectedLanguage)[0].code)"
+                class="absolute top-2 right-2 px-3 py-1 bg-red-600 text-white text-xs font-bold rounded hover:bg-red-700">
+          Copy
+        </button>
+        <pre class="text-sm font-mono pr-20"><code>{{ getSnippets(selectedLanguage)[0].code }}</code></pre>
+      </div>
+      <div *ngIf="showCopiedAlert" class="mt-2 p-2 bg-green-100 text-green-800 rounded text-sm font-bold">
+        Copied to clipboard!
+      </div>
+  </div>
+
+  <!-- Installation -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+    <h2 class="text-lg font-bold text-black mb-4">Installation</h2>
+    <div class="space-y-4">
+      <div *ngFor="let install of installations">
+        <h3 class="font-bold text-black mb-2 text-sm">{{ install.name }}</h3>
+        <div class="relative bg-gray-900 text-gray-100 p-4 rounded-lg">
+          <button (click)="copyToClipboard(install.command)"
+                  class="absolute top-2 right-2 px-3 py-1 bg-red-600 text-white text-xs font-bold rounded hover:bg-red-700">
+            Copy
+          </button>
+          <pre class="text-sm font-mono pr-20"><code>{{ install.command }}</code></pre>
+        </div>
+    </div>
+
+  <!-- Security -->
+  <div class="bg-red-50 border-l-4 border-red-600 p-6 rounded-r-xl mb-8">
+    <h2 class="text-lg font-bold text-red-900 mb-2">Security Best Practices</h2>
+    <ul class="text-red-800 space-y-2 text-sm">
+      <li>Never expose your secret API key in client-side code</li>
+      <li>Always use HTTPS in production</li>
+      <li>Always verify payment webhook signatures</li>
+      <li>Store API keys in environment variables</li>
+    </ul>
+  </div>

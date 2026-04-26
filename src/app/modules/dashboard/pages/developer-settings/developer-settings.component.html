@@ -1,0 +1,62 @@
+<div class="p-6">
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-black">Developer Settings</h1>
+    <p class="text-gray-500 mt-1">Manage API keys and webhook configurations</p>
+  </div>
+
+  <!-- API Keys -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-bold text-black">API Keys</h2>
+      <button (click)="showCreateForm = !showCreateForm" class="px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition text-sm">
+        {{ showCreateForm ? 'Cancel' : '+ Create New Key' }}
+      </button>
+    </div>
+
+    <div *ngIf="showCreateForm" class="mb-4 p-4 bg-gray-50 rounded-lg">
+      <div class="flex gap-4">
+        <input [(ngModel)]="newKeyName" type="text" placeholder="Key name (e.g., Production Key)"
+               class="flex-1 px-4 py-2 border-2 border-gray-100 rounded-lg focus:border-red-600 outline-none">
+        <button (click)="createNewKey()" class="px-4 py-2 bg-black text-white font-bold rounded-lg hover:bg-red-600 transition">Create</button>
+      </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase">Name</th>
+            <th class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase">Public Key</th>
+            <th class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase">Status</th>
+            <th class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase">Last Used</th>
+            <th class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let apiKey of apiKeys" class="border-b border-gray-50 hover:bg-gray-50 transition">
+            <td class="px-4 py-3 text-sm font-medium text-black">{{ apiKey.name }}</td>
+            <td class="px-4 py-3 text-sm font-mono text-gray-500">{{ maskKey(apiKey.publicKey, showSecretKey[apiKey.id]) }}</td>
+            <td class="px-4 py-3">
+              <span [ngClass]="['px-2 py-1 rounded-md text-xs font-bold', apiKey.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800']">
+                {{ apiKey.isActive ? 'Active' : 'Revoked' }}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{ formatDate(apiKey.lastUsed) }}</td>
+            <td class="px-4 py-3">
+              <div class="flex gap-2">
+                <button (click)="toggleSecretKey(apiKey.id)" class="px-2 py-1 text-xs font-bold bg-gray-100 text-gray-600 rounded hover:bg-gray-200">
+                  {{ showSecretKey[apiKey.id] ? 'Hide' : 'Show' }}
+                </button>
+                <button (click)="copyToClipboard(apiKey.publicKey, apiKey.id)" class="px-2 py-1 text-xs font-bold bg-blue-100 text-blue-600 rounded hover:bg-blue-200">
+                  {{ copiedKeyId === apiKey.id ? 'Copied!' : 'Copy' }}
+                </button>
+                <button *ngIf="apiKey.isActive" (click)="revokeKey(apiKey.id)" class="px-2 py-1 text-xs font-bold bg-red-100 text-red-600 rounded hover:bg-red-200">Revoke</button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="!apiKeys.length">
+            <td colspan="5" class="px-4 py-8 text-center text-gray-400">No API keys yet. Create one to get started.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+</div>

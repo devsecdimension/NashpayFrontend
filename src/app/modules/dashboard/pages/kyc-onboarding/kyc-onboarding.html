@@ -1,0 +1,328 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-100 py-12 px-4">
+  <div class="max-w-2xl mx-auto">
+    <!-- Success Message -->
+    <div *ngIf="showSuccess" class="mb-8 p-6 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+      <p class="text-4xl mb-3">✅</p>
+      <h3 class="text-2xl font-bold text-green-900 mb-2">KYC Submission Successful!</h3>
+      <p class="text-green-700 mb-4">Your documents have been submitted for verification. You'll receive a confirmation email shortly.</p>
+      <p class="text-sm text-green-600">Verification typically takes 24-48 hours.</p>
+    </div>
+
+    <div *ngIf="!showSuccess" class="space-y-6">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-slate-900 mb-2">KYC Verification</h1>
+        <p class="text-slate-600">Complete your Know Your Customer verification to unlock all features</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div *ngFor="let step of [1, 2, 3, 4]" class="flex items-center" [ngClass]="step < totalSteps ? 'flex-1' : ''">
+            <div
+              [ngClass]="step <= currentStep ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-400'"
+              class="w-12 h-12 rounded-full flex items-center justify-center font-bold transition"
+            >
+              {{ step }}
+            </div>
+            <div *ngIf="step < totalSteps" [ngClass]="step < currentStep ? 'bg-blue-600' : 'bg-slate-200'" class="flex-1 h-1 mx-2 transition"></div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <p class="text-sm font-medium text-slate-500">Step {{ currentStep }} of {{ totalSteps }}</p>
+          <p class="text-lg font-semibold text-slate-900">{{ getStepTitle(currentStep) }}</p>
+          <p class="text-sm text-slate-600">{{ getStepDescription(currentStep) }}</p>
+        </div>
+      </div>
+
+      <!-- Form Content -->
+      <div class="bg-white rounded-lg shadow p-8">
+        <!-- Step 1: Personal Information -->
+        <div *ngIf="currentStep === 1" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">First Name *</label>
+              <input
+                type="text"
+                [(ngModel)]="personalInfo.firstName"
+                placeholder="John"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Last Name *</label>
+              <input
+                type="text"
+                [(ngModel)]="personalInfo.lastName"
+                placeholder="Doe"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">National ID Number *</label>
+              <input
+                type="text"
+                [(ngModel)]="personalInfo.nationalIdNumber"
+                placeholder="12345-6789012-3"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Date of Birth *</label>
+              <input
+                type="date"
+                [(ngModel)]="personalInfo.dateOfBirth"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Nationality</label>
+              <input
+                type="text"
+                [(ngModel)]="personalInfo.nationality"
+                placeholder="Pakistan"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Business Information -->
+        <div *ngIf="currentStep === 2" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-900 mb-2">Business Name *</label>
+              <input
+                type="text"
+                [(ngModel)]="businessInfo.businessName"
+                placeholder="Your Business Name"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Business Type *</label>
+              <select
+                [(ngModel)]="businessInfo.businessType"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              >
+                <option *ngFor="let type of businessTypes" [value]="type.id">{{ type.name }}</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Business Registration Number *</label>
+              <input
+                type="text"
+                [(ngModel)]="businessInfo.registrationNumber"
+                placeholder="BR-2024-001234"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Tax ID (NTN) *</label>
+              <input
+                type="text"
+                [(ngModel)]="businessInfo.taxId"
+                placeholder="1234567890"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-900 mb-2">Business Website</label>
+              <input
+                type="url"
+                [(ngModel)]="businessInfo.website"
+                placeholder="https://yourbusiness.com"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-900 mb-2">Business Description</label>
+              <textarea
+                [(ngModel)]="businessInfo.businessDescription"
+                placeholder="Tell us about your business, products/services, and target market"
+                rows="4"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition resize-none"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Document Upload -->
+        <div *ngIf="currentStep === 3" class="space-y-6">
+          <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <p class="text-sm text-blue-900">📄 Please upload the following documents in PDF or image format (max 10MB each)</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-900 mb-2">National ID / Passport *</label>
+            <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-400 transition">
+              <input
+                type="file"
+                (change)="onFileSelected($event, 'nationalId')"
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="hidden"
+                #nationalIdInput
+              />
+              <div (click)="nationalIdInput.click()">
+                <p class="text-2xl mb-2">📄</p>
+                <p class="text-sm text-slate-600">Click to upload {{ getFileName(documents.nationalId) }}</p>
+                <p class="text-xs text-slate-500 mt-1">PDF, JPG, or PNG (max 10MB)</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-900 mb-2">Business Registration Certificate *</label>
+            <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-400 transition">
+              <input
+                type="file"
+                (change)="onFileSelected($event, 'businessRegistration')"
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="hidden"
+                #businessRegInput
+              />
+              <div (click)="businessRegInput.click()">
+                <p class="text-2xl mb-2">📋</p>
+                <p class="text-sm text-slate-600">Click to upload {{ getFileName(documents.businessRegistration) }}</p>
+                <p class="text-xs text-slate-500 mt-1">PDF, JPG, or PNG (max 10MB)</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-900 mb-2">Tax Certificate (Optional)</label>
+            <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-400 transition">
+              <input
+                type="file"
+                (change)="onFileSelected($event, 'taxCertificate')"
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="hidden"
+                #taxCertInput
+              />
+              <div (click)="taxCertInput.click()">
+                <p class="text-2xl mb-2">📑</p>
+                <p class="text-sm text-slate-600">Click to upload {{ getFileName(documents.taxCertificate) }}</p>
+                <p class="text-xs text-slate-500 mt-1">PDF, JPG, or PNG (max 10MB)</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-900 mb-2">Address Proof (Optional)</label>
+            <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-400 transition">
+              <input
+                type="file"
+                (change)="onFileSelected($event, 'addressProof')"
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="hidden"
+                #addressProofInput
+              />
+              <div (click)="addressProofInput.click()">
+                <p class="text-2xl mb-2">🏠</p>
+                <p class="text-sm text-slate-600">Click to upload {{ getFileName(documents.addressProof) }}</p>
+                <p class="text-xs text-slate-500 mt-1">Utility bill, lease agreement, etc.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Bank Details -->
+        <div *ngIf="currentStep === 4" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-900 mb-2">Bank Name *</label>
+              <select
+                [(ngModel)]="bankInfo.bankName"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              >
+                <option value="">Select a bank...</option>
+                <option *ngFor="let bank of bankNames" [value]="bank">{{ bank }}</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-900 mb-2">Account Number *</label>
+              <input
+                type="text"
+                [(ngModel)]="bankInfo.accountNumber"
+                placeholder="1234567890123"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-900 mb-2">Account Holder Name *</label>
+              <input
+                type="text"
+                [(ngModel)]="bankInfo.accountHolderName"
+                placeholder="Your Business Name"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              />
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-900 mb-2">Account Type *</label>
+              <select
+                [(ngModel)]="bankInfo.accountType"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              >
+                <option value="business_current">Business Current</option>
+                <option value="business_savings">Business Savings</option>
+                <option value="personal_current">Personal Current</option>
+                <option value="personal_savings">Personal Savings</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+            <p class="text-sm text-yellow-900">⚠️ Make sure the bank account is in the name of the business owner or is authorized for business use.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="flex gap-4 justify-between">
+        <button
+          (click)="previousStep()"
+          [disabled]="currentStep === 1"
+          class="px-6 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          ← Previous
+        </button>
+
+        <div class="flex gap-4">
+          <button
+            *ngIf="currentStep < totalSteps"
+            (click)="nextStep()"
+            class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium"
+          >
+            Next →
+          </button>
+
+          <button
+            *ngIf="currentStep === totalSteps"
+            (click)="submitKyc()"
+            [disabled]="isSubmitting"
+            class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <span *ngIf="!isSubmitting">Submit KYC</span>
+            <span *ngIf="isSubmitting" class="flex items-center">
+              <span class="inline-block animate-spin mr-2">⏳</span>
+              Submitting...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

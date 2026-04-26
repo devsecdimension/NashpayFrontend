@@ -1,0 +1,17 @@
+/* Admin System Settings Component Styles */
+:host {
+  display: block;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-pulse {
+  animation: fadeInOut 3s ease-in-out;
+}

@@ -1,0 +1,73 @@
+<div class="p-6">
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-black">Settlements</h1>
+      <p class="text-gray-500 mt-1">Manage your payouts and settlements</p>
+    </div>
+    <button (click)="showPayoutForm = !showPayoutForm" class="px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition">
+      {{ showPayoutForm ? 'Cancel' : 'Request Payout' }}
+    </button>
+  </div>
+
+  <!-- Payout Form -->
+  <div *ngIf="showPayoutForm" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+    <h2 class="text-lg font-bold text-black mb-4">Request New Payout</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Select Bank</label>
+        <select [(ngModel)]="bankName" class="w-full px-4 py-2 border-2 border-gray-100 rounded-lg focus:border-red-600 outline-none bg-white">
+          <option value="">Select Bank</option>
+          <option *ngFor="let bank of banks" [value]="bank.code">{{ bank.name }}</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Account Number</label>
+        <input [(ngModel)]="accountNumber" type="text" placeholder="Bank account number"
+               class="w-full px-4 py-2 border-2 border-gray-100 rounded-lg focus:border-red-600 outline-none">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Amount (PKR)</label>
+        <input [(ngModel)]="amount" type="number" placeholder="Amount"
+               class="w-full px-4 py-2 border-2 border-gray-100 rounded-lg focus:border-red-600 outline-none">
+      </div>
+    <div class="mt-4">
+      <button (click)="requestPayout()" [disabled]="isProcessing"
+              class="px-6 py-3 bg-black text-white font-bold rounded-lg hover:bg-red-600 transition disabled:opacity-50">
+        {{ isProcessing ? 'Processing...' : 'Submit Payout Request' }}
+      </button>
+    </div>
+
+  <!-- Settlements Table -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">ID</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Bank</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Account</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Amount</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Status</th>
+            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Expected Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of settlements" class="border-b border-gray-50 hover:bg-gray-50 transition">
+            <td class="px-6 py-4 text-sm font-mono text-gray-500">{{ s.id }}</td>
+            <td class="px-6 py-4 text-sm font-medium text-black">{{ getBankName(s.bankName) }}</td>
+            <td class="px-6 py-4 text-sm text-gray-600">{{ s.accountNumber }}</td>
+            <td class="px-6 py-4 text-sm font-bold text-black">{{ formatCurrency(s.amount, s.currency) }}</td>
+            <td class="px-6 py-4">
+              <span [ngClass]="['px-2 py-1 rounded-md text-xs font-bold', getStatusBadgeClass(s.status)]">
+                {{ getStatusIcon(s.status) }} {{ s.status | titlecase }}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-500">{{ getSettlementExpectedDate(s) }}</td>
+          </tr>
+          <tr *ngIf="!settlements.length">
+            <td colspan="6" class="px-6 py-8 text-center text-gray-400">No settlements yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+</div>

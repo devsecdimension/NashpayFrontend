@@ -1,0 +1,30 @@
+<div class="h-full bg-black border-r border-gray-800 flex flex-col">
+  <!-- Logo -->
+  <div class="p-6 border-b border-gray-800">
+    <a href="/" class="flex items-center gap-2">
+      <span class="text-2xl">💳</span>
+      <span *ngIf="isExpanded" class="text-xl font-bold text-white"><span class="text-red-600">Nash</span>Pay</span>
+    </a>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
+    <a *ngFor="let item of filteredMenuItems"
+       [routerLink]="item.route"
+       routerLinkActive="bg-red-600 text-white"
+       [routerLinkActiveOptions]="{ exact: false }"
+       [class]="'flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all ' + 
+                (isActive(item.route) ? 'bg-red-600 text-white' : 'text-gray-400 hover:bg-gray-900 hover:text-white')">
+      <span class="material-icons text-lg">{{ item.icon }}</span>
+      <span *ngIf="isExpanded">{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <!-- Bottom Actions -->
+  <div class="p-4 border-t border-gray-800">
+    <button (click)="logout()"
+            class="flex items-center gap-3 px-3 py-3 w-full rounded-lg text-sm font-medium text-gray-400 hover:bg-gray-900 hover:text-red-500 transition-all">
+      <span class="material-icons text-lg">logout</span>
+      <span *ngIf="isExpanded">Logout</span>
+    </button>
+  </div>

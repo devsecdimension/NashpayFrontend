@@ -1,0 +1,287 @@
+/* Integration Guide Component Styles */
+
+:host {
+  display: block;
+}
+
+/* Code Block Styling */
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #555 #222;
+}
+
+pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: #1f1f1f;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+code {
+  font-family: 'Courier New', 'Courier', monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Step Cards */
+.step-card {
+  transition: all 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.1);
+  border-color: #3B82F6;
+}
+
+/* Documentation Links */
+.doc-link {
+  transition: all 0.3s ease;
+}
+
+.doc-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Language Selector Buttons */
+.language-btn {
+  transition: all 0.2s ease;
+}
+
+.language-btn:hover {
+  transform: scale(1.05);
+}
+
+.language-btn:active {
+  transform: scale(0.95);
+}
+
+/* Copy Button */
+.copy-btn {
+  transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+  background-color: #1e40af;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+}
+
+/* Code Block Container */
+.code-block {
+  position: relative;
+  background: #1f2937;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.code-block code {
+  display: block;
+  padding: 1rem 1.5rem;
+  white-space: pre;
+  word-wrap: normal;
+  overflow-x: auto;
+}
+
+/* Alert Box */
+.alert-copied {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Security Box */
+.security-box {
+  background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+  border-left: 4px solid #3b82f6;
+}
+
+.security-box ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Tab Navigation */
+.tab-list {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.tab-item {
+  position: relative;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.tab-item::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.tab-item.active::after {
+  background: #3b82f6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .grid-5 {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .code-block {
+    font-size: 0.75rem;
+  }
+
+  .code-block code {
+    padding: 0.75rem 1rem;
+  }
+
+  .language-selector {
+    flex-wrap: wrap;
+  }
+
+  .language-selector button {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  pre {
+    max-width: 100vw;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    border-radius: 0;
+  }
+}
+
+/* Syntax Highlighting (optional) */
+.keyword {
+  color: #ff79c6;
+}
+
+.string {
+  color: #f1fa8c;
+}
+
+.function {
+  color: #8be9fd;
+}
+
+.number {
+  color: #bd93f9;
+}
+
+.comment {
+  color: #6272a4;
+}
+
+/* Scroll Bar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Link Styling */
+a {
+  color: #3b82f6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+/* Heading Styles */
+h1, h2, h3 {
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Quote/Info Boxes */
+.info-box {
+  background: #f0f9ff;
+  border-left: 4px solid #0284c7;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  margin: 1rem 0;
+}
+
+.warning-box {
+  background: #fef3c7;
+  border-left: 4px solid #d97706;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  margin: 1rem 0;
+}
+
+.success-box {
+  background: #dcfce7;
+  border-left: 4px solid #16a34a;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  margin: 1rem 0;
+}
